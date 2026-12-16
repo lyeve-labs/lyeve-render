@@ -22,8 +22,10 @@ lists what each costs.
 `lyeve` routes by path: `/api/admin` to the engine's Admin API, the rest of
 `/api` and `/.well-known` to its Content API, and every other path to
 LyEve Console. The engine keeps its signing key and uploaded media on the
-disk, so a redeploy keeps everyone signed in. It runs as root, so it can
-write to the disk whatever owner the disk is mounted with.
+disk. Refresh tokens live in the engine's memory, so after a redeploy each
+person signs in again once their access token expires, 15 minutes by
+default. The engine runs as root, so it can write to the disk whatever
+owner the disk is mounted with.
 
 ## Deploy
 
